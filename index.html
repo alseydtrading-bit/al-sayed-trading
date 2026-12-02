@@ -1,21 +1,53 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101711"><title>السيد للتداول</title>
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header><div class="brand"><img src="icon.svg"><div><b>السيد للتداول</b><small>لوحة متابعة الأسواق</small></div></div><span class="live">● واجهة تجريبية</span></header>
-<main>
-<section class="intro"><div><small class="gold">SAYED TRADING</small><h1>أناقة في المتابعة، <em>ووضوح في الرؤية</em></h1><p>واجهة فاخرة لمراقبة أزواج العملات وحركة السعر.</p></div><div class="crown">♛</div></section>
-<section class="tools"><input id="search" placeholder="ابحث عن زوج..." aria-label="ابحث عن زوج"><select id="filter"><option value="all">كل الأزواج</option><option value="عادي">السوق العادي</option><option value="OTC">OTC</option></select></section>
-<section class="columns">
-<aside class="box"><div class="heading"><b>أزواج التداول</b><small id="count"></small></div><div id="pairs"></div></aside>
-<section class="box chartbox"><div class="charttitle"><div><small>الزوج المحدد</small><h2 id="chosen">EUR/USD</h2></div><div class="quote"><b id="quote">1.08420</b><small>رسم توضيحي</small></div></div>
-<div class="chart"><div class="grid"></div><svg viewBox="0 0 760 300" preserveAspectRatio="none"><polyline id="line" fill="none" stroke="#c8a45c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><label>رسم تجريبي غير مباشر</label></div>
-<div class="foot"><span>الفاصل الزمني</span><div><button class="chosen">1د</button><button>5د</button><button>15د</button><button>1س</button></div></div></section>
-</section>
-<p class="warning">تنبيه: هذه واجهة عرض تجريبية؛ الأسعار والرسم غير مباشرَين ولا تمثل بيانات سوق حقيقية أو توصية تداول.</p>
-</main><footer>© 2026 السيد للتداول</footer><script src="app.js"></script>
-</body></html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b100c"><meta name="description" content="السيد للتداول - لوحة متابعة أزواج التداول">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png">
+<title>السيد للتداول</title>
+<style>
+:root{--bg:#080c09;--panel:#111812;--panel2:#172018;--gold:#c9aa63;--olive:#59684a;--muted:#a1aa9a;--green:#43c98b;--red:#f16c70}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#35402c 0,#111811 38%,var(--bg) 78%);color:#f1efdf;font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:1100px;margin:auto;padding:16px}.top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #c9aa6333;padding:8px 2px 16px;gap:10px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border:1px solid var(--gold);border-radius:14px;display:grid;place-items:center;color:var(--gold);font-size:24px;overflow:hidden;background:#0c120d}.logo img{width:100%;height:100%;object-fit:cover}.brand h1{margin:0;color:#ead9aa;font-size:18px}.brand small{display:block;color:var(--muted);margin-top:5px;letter-spacing:1px;font-size:10px}
+.actions{display:flex;gap:8px}.btn{border:1px solid #c9aa6355;background:#172018;color:#ead9aa;padding:10px 13px;border-radius:10px;cursor:pointer;font-weight:bold}.hero{text-align:center;padding:23px 8px}.hero h2{margin:0 0 7px;color:#f0dfb5;font-size:clamp(21px,4vw,31px)}.hero p{margin:0;color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:1.4fr .8fr;gap:14px}.panel{background:linear-gradient(145deg,#172018f2,#0d130ef2);border:1px solid #c9aa6338;border-radius:17px;padding:15px;box-shadow:0 12px 30px #0005}.head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}.head h3{margin:0;color:#ead9aa;font-size:15px}.pill{font-size:10px;color:var(--gold);border:1px solid #c9aa6355;padding:5px 9px;border-radius:20px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}.tab{border:1px solid #a38a4c55;color:#c7bea7;background:#0c120e;padding:8px 13px;border-radius:9px;cursor:pointer}.tab.active{background:#62532e;color:#fff0c3;border-color:var(--gold)}
+.search{width:100%;padding:12px;border-radius:10px;background:#080d09;border:1px solid #66705266;color:white;outline:none;margin-bottom:10px}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-height:440px;overflow:auto}.pair{display:flex;align-items:center;justify-content:space-between;background:#0b120d;border:1px solid #71805a35;border-radius:9px;padding:10px;font-size:12px;cursor:pointer;color:#f0efe5}.pair.active{border-color:var(--gold);background:#292819}.pair em{font-style:normal;font-size:9px;color:#9eac8f}.selected{font-size:23px;color:#f0dfb5;margin:8px 0 15px}.rowline{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #c9aa6322;font-size:12px}.rowline span{color:var(--muted)}.note{font-size:10px;line-height:1.8;color:#9ba391;margin-top:15px}.footer{text-align:center;color:#778173;font-size:10px;padding:20px}
+.overlay{display:none;position:fixed;inset:0;background:#000b;z-index:5;align-items:center;justify-content:center;padding:14px}.modal{width:min(480px,100%);max-height:90vh;overflow:auto;background:#111812;border:1px solid #c9aa6377;border-radius:17px;padding:17px}.modal h3{color:#ead9aa;margin:0 0 14px}.field{display:block;margin:12px 0;color:#c9cbbd;font-size:12px}.field input,.field select{display:block;width:100%;margin-top:6px;padding:11px;background:#080d09;color:#fff;border:1px solid #687454;border-radius:9px}.modalfoot{display:flex;gap:8px;margin-top:16px}
+@media(max-width:760px){.wrap{padding:12px}.grid{grid-template-columns:1fr}.list{max-height:330px}.top{align-items:flex-start}.actions .btn{padding:9px;font-size:11px}.brand h1{font-size:16px}}
+</style></head>
+<body><div class="wrap">
+<header class="top"><div class="brand"><div class="logo" id="logoBox">♛</div><div><h1 id="brandName">السيد للتداول</h1><small>AL-SAYED TRADING</small></div></div><div class="actions"><button class="btn" id="installBtn" hidden>تثبيت التطبيق</button><button class="btn" onclick="openSettings()">الإعدادات ⚙</button></div></header>
+<section class="hero"><h2>السيد للتداول</h2><p>لوحة منظمة لاختيار أزواج الفوركس وOTC ومتابعتها</p></section>
+<main class="grid"><section class="panel"><div class="head"><h3>قائمة أزواج التداول</h3><span class="pill" id="count">—</span></div>
+<div class="tabs"><button class="tab active" onclick="setCat('forex',this)">فوركس عادي</button><button class="tab" onclick="setCat('otc',this)">فوركس OTC</button><button class="tab" onclick="setCat('crypto',this)">عملات رقمية</button><button class="tab" onclick="setCat('other',this)">أصول أخرى</button></div>
+<input class="search" id="search" placeholder="ابحث عن زوج أو رمز..." oninput="render()"><div class="list" id="list"></div>
+</section><aside class="panel"><div class="head"><h3>النظام المصغّر</h3><span class="pill">AL-SAYED</span></div><div style="color:var(--muted);font-size:11px">الزوج المحدد</div><div class="selected" id="chosen">EUR/USD</div><div class="rowline"><span>التصنيف</span><b id="category">فوركس عادي</b></div><div class="rowline"><span>عدد عناصر القائمة</span><b id="total">—</b></div><div class="rowline"><span>حالة اللوحة</span><b style="color:var(--green)">جاهزة</b></div><p class="note">هذه قائمة اختيار وتنظيم وليست بث أسعار أوامر من كوتكس. ظهور الزوج وتوفره وساعات OTC تتغير حسب حسابك والمنصة.</p><button class="btn" style="width:100%" onclick="copyPair()">نسخ الزوج المحدد</button></aside></main>
+<div class="footer">© <span id="footerName">السيد للتداول</span> — لوحة مستقلة غير تابعة رسمياً لمنصة QUOTEX</div></div>
+<div class="overlay" id="overlay"><div class="modal"><h3>إعدادات التطبيق</h3>
+<label class="field">اسم التطبيق<input id="nameInput" value="السيد للتداول"></label>
+<label class="field">تغيير الشعار / الصورة<input id="logoInput" type="file" accept="image/*"></label>
+<label class="field">لون اللمسات<select id="colorInput"><option value="gold">ذهبي وزيتي</option><option value="blue">أزرق كهربائي</option><option value="green">أخضر داكن</option></select></label>
+<div class="modalfoot"><button class="btn" onclick="saveSettings()">حفظ الإعدادات</button><button class="btn" onclick="closeSettings()">إغلاق</button></div>
+<p class="note">تُحفظ الإعدادات على هذا الجهاز. لتثبيت التطبيق باسمك وأيقونتك، ارفع ملفات الحزمة إلى استضافة HTTPS ثم اختر «تثبيت التطبيق» في Chrome.</p></div></div>
+<script>
+const fx=['EUR/USD','GBP/USD','USD/JPY','USD/CHF','AUD/USD','USD/CAD','NZD/USD','EUR/GBP','EUR/JPY','GBP/JPY','AUD/JPY','EUR/AUD','GBP/AUD','EUR/CAD','GBP/CAD','AUD/CAD','CHF/JPY','EUR/CHF','GBP/CHF','NZD/JPY','AUD/NZD','EUR/NZD','GBP/NZD','CAD/JPY','CAD/CHF','AUD/CHF','NZD/CHF','NZD/CAD','GBP/ NZD','EUR/JPY','USD/SGD','USD/HKD','USD/TRY','USD/MXN','USD/ZAR','USD/PLN','USD/NOK','USD/SEK','USD/DKK','EUR/PLN','EUR/TRY','EUR/SEK','EUR/NOK','GBP/SGD','GBP/TRY','AUD/SGD','CAD/SGD','CHF/SGD','NZD/SGD','SGD/JPY','HKD/JPY','TRY/JPY','ZAR/JPY'];
+const crypto=['BTC/USD','ETH/USD','LTC/USD','XRP/USD','BCH/USD','EOS/USD','ADA/USD','DOT/USD','LINK/USD','UNI/USD','SOL/USD','AVAX/USD','MATIC/USD','DOGE/USD','SHIB/USD','BNB/USD','TRX/USD'];
+const other=['XAU/USD الذهب','XAG/USD الفضة','النفط WTI','النفط Brent','الغاز الطبيعي','Platinum','Palladium','Copper','US 500','NASDAQ 100','Dow Jones','FTSE 100','DAX 40','CAC 40','Nikkei 225','Hang Seng','Apple','Microsoft','Amazon','Google','Tesla','Meta','Netflix','NVIDIA','AMD','Intel','Coca-Cola','Disney','Nike','Visa'];
+let cat='forex',chosen='EUR/USD',logoData='';
+function setCat(c,b){cat=c;document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');render()}
+function items(){if(cat==='forex')return fx;if(cat==='otc')return [...fx.map(x=>x+' OTC'),...crypto.map(x=>x+' OTC')];if(cat==='crypto')return crypto;return other}
+function catName(){return {forex:'فوركس عادي',otc:'OTC',crypto:'عملات رقمية',other:'أصول أخرى'}[cat]}
+function render(){let a=items().filter(x=>x.toLowerCase().includes(document.getElementById('search').value.toLowerCase()));document.getElementById('count').textContent=a.length+' عنصر';document.getElementById('total').textContent=a.length;document.getElementById('category').textContent=catName();document.getElementById('list').innerHTML=a.map(x=>`<div class="pair ${chosen===x?'active':''}" onclick="choose('${x.replaceAll("'","")}')"><span>${x}</span><em>${cat==='otc'?'OTC':cat==='forex'?'FOREX':cat==='crypto'?'CRYPTO':'ASSET'}</em></div>`).join('')||'<div class="note">لا توجد نتائج</div>'}
+function choose(x){chosen=x;document.getElementById('chosen').textContent=x;render()}
+function copyPair(){navigator.clipboard?.writeText(chosen);alert('تم نسخ '+chosen)}
+function openSettings(){document.getElementById('overlay').style.display='flex';document.getElementById('nameInput').value=localStorage.appName||'السيد للتداول';document.getElementById('colorInput').value=localStorage.appColor||'gold'}
+function closeSettings(){document.getElementById('overlay').style.display='none'}
+function saveSettings(){let n=document.getElementById('nameInput').value.trim()||'السيد للتداول';localStorage.appName=n;localStorage.appColor=document.getElementById('colorInput').value;applySettings();let f=document.getElementById('logoInput').files[0];if(f){let r=new FileReader();r.onload=()=>{localStorage.appLogo=r.result;applySettings()};r.readAsDataURL(f)}closeSettings()}
+function applySettings(){let n=localStorage.appName||'السيد للتداول';document.getElementById('brandName').textContent=n;document.getElementById('footerName').textContent=n;let c=localStorage.appColor||'gold';document.documentElement.style.setProperty('--gold',c==='blue'?'#42bfff':c==='green'?'#91b66b':'#c9aa63');let l=localStorage.appLogo;if(l)document.getElementById('logoBox').innerHTML='<img src="'+l+'">'}
+render();applySettings();
+let installPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;document.getElementById('installBtn').hidden=false});document.getElementById('installBtn').addEventListener('click',async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null}else alert('افتح قائمة Chrome ثم اختر إضافة إلى الشاشة الرئيسية')});
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
+</script></body></html>
