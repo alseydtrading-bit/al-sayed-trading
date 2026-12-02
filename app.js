@@ -1,0 +1,9 @@
+const pairs=[
+["EUR/USD","عادي"],["GBP/USD","عادي"],["USD/JPY","عادي"],["USD/CHF","عادي"],["AUD/USD","عادي"],["USD/CAD","عادي"],["NZD/USD","عادي"],["EUR/GBP","عادي"],["EUR/JPY","عادي"],["GBP/JPY","عادي"],["AUD/JPY","عادي"],["EUR/CHF","عادي"],["GBP/CHF","عادي"],["CAD/JPY","عادي"],["CHF/JPY","عادي"],
+["EUR/USD OTC","OTC"],["GBP/USD OTC","OTC"],["USD/JPY OTC","OTC"],["USD/CHF OTC","OTC"],["AUD/USD OTC","OTC"],["USD/CAD OTC","OTC"],["NZD/USD OTC","OTC"],["EUR/GBP OTC","OTC"],["EUR/JPY OTC","OTC"],["GBP/JPY OTC","OTC"],["AUD/JPY OTC","OTC"],["EUR/CHF OTC","OTC"],["GBP/CHF OTC","OTC"],["CAD/JPY OTC","OTC"],["CHF/JPY OTC","OTC"]
+];
+const list=document.getElementById('pairs'),search=document.getElementById('search'),filter=document.getElementById('filter');
+function draw(){let q=search.value.toLowerCase(),f=filter.value;let shown=pairs.filter(p=>p[0].toLowerCase().includes(q)&&(f==='all'||p[1]===f));document.getElementById('count').textContent=shown.length+' زوج';list.innerHTML='';shown.forEach((p,i)=>{let d=document.createElement('div');d.className='pair'+(p[0]===document.getElementById('chosen').textContent?' active':'');d.innerHTML='<div><b>'+p[0]+'</b><small>Forex</small></div><span class="tag">'+p[1]+'</span>';d.onclick=()=>{document.getElementById('chosen').textContent=p[0];document.getElementById('quote').textContent=(1+Math.random()*.2).toFixed(5);draw();};list.appendChild(d);});}
+search.addEventListener('input',draw);filter.addEventListener('change',draw);
+const pts=Array.from({length:55},(_,i)=>`${i*14},${145-Math.sin(i*.55)*35-Math.cos(i*.21)*48+(Math.random()-.5)*28}`).join(' ');document.getElementById('line').setAttribute('points',pts);draw();
+document.querySelectorAll('.foot button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.foot button').forEach(x=>x.classList.remove('chosen'));b.classList.add('chosen')});
